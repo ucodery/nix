@@ -3,8 +3,8 @@
 {
   # Home Manager needs a bit of information about you and the paths it should
   # manage.
-  home.username = "jeremyp";
-  home.homeDirectory = "/Users/jeremyp";
+  home.username = "ucodery";
+  home.homeDirectory = "/Users/ucodery";
 
   # Configuration compatibility version. != running home-manager version
   home.stateVersion = "26.05"; # Please read the documentation before changing.

@@ -8,8 +8,8 @@ However, there is a tiny bit of work to bootstrap a new system, after which nix 
 2. Clone [This Repo](https://github.com/ucodery/nix)
     * `nix run "nixpkgs#git" -- clone https://github.com/ucodery/nix.git ~/nix`
 3. Bootstrap [Home-Manager](https://nix-community.github.io/home-manager/index.xhtml)
-    * `nix run ~/nix/.config/home-manager -- switch --flake ~/nix/.config/home-manager#jeremyp`
-    * afterwards `home-manager switch --flake ~/nix/.config/home-manager#jeremyp` is on PATH,
+    * `nix run ~/nix/.config/home-manager -- switch --flake ~/nix/.config/home-manager#ucodery`
+    * afterwards `home-manager switch --flake ~/nix/.config/home-manager#ucodery` is on PATH,
       or `cp pre-commit post-commit .git/hooks/` to switch on every commit
 
 ## Replacing Apple's /usr/bin
