@@ -1,10 +1,10 @@
-{ config, lib, pkgs, ... }:
+{ config, lib, pkgs, username, ... }:
 
 {
   # Home Manager needs a bit of information about you and the paths it should
   # manage.
-  home.username = "ucodery";
-  home.homeDirectory = "/Users/ucodery";
+  home.username = username;
+  home.homeDirectory = "/Users/${username}";
 
   # Configuration compatibility version. != running home-manager version
   home.stateVersion = "26.05"; # Please read the documentation before changing.
@@ -53,7 +53,18 @@
   ];
 
   home.file = {
-    ".config/alacritty/alacritty.toml".source = ../alacritty/alacritty.toml;
+    ".config/alacritty/alacritty.toml".text = ''
+      ${builtins.readFile ../alacritty/alacritty.toml}
+
+      # Start nvim from a login shell so it inherits the home-manager session
+      # environment (PATH with the nix profile and ~/.local/bin, EDITOR, ...), which launchd
+      # does not provide; every terminal nvim spawns then inherits it too. The first
+      # terminal is a plain interactive shell: a nested login shell would re-run
+      # path_helper and put /bin ahead of the nix profile.
+      [terminal.shell]
+      program = "${config.home.profileDirectory}/bin/bash"
+      args = ["-lc", "exec nvim '+edit term://${config.home.profileDirectory}/bin/bash -i'"]
+    '';
     ".config/git/config".source = ../git/config;
     ".config/git/ignore".source = ../git/ignore;
     ".config/starship.toml".source = ../starship.toml;
